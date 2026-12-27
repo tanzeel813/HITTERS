@@ -7,7 +7,7 @@ export default function App() {
   const count = cart.reduce((n, { qty }) => n + qty, 0)
   return (
     <>
-      <div className="strip">7 din ki return policy | 03180548919</div>
+      <div className="strip">7-day return policy | 03180548919</div>
       <header>
         <Link to="/" className="logo">HITTERS</Link>
         <nav>
@@ -25,12 +25,12 @@ export default function App() {
           <Route path="/cart" element={<Cart />} />
           <Route path="/returns" element={<Returns />} />
           <Route path="/contact" element={<Contact />} />
-          <Route path="*" element={<h1>Page nahi mila</h1>} />
+          <Route path="*" element={<h1>Page not found</h1>} />
         </Routes>
       </main>
       <footer>
         <b>HITTERS</b>
-        <p>Sirf shirts. Contact: <a href="tel:03180548919">03180548919</a></p>
+        <p>Only shirts. Contact: <a href="tel:03180548919">03180548919</a></p>
         <Link to="/returns">Return policy</Link>
       </footer>
     </>

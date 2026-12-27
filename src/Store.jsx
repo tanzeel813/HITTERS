@@ -23,7 +23,7 @@ export function StoreProvider({ children }) {
       const data = await res.json()
       setProducts(data.products.map((p) => ({ ...p, price: Math.round(p.price * RATE) })))
     } catch {
-      setError('Shirts load nahi ho sakin. Internet check karein.')
+      setError('Couldn't load shirts. Check your internet connection.')
     } finally { setLoading(false) }
   }
   useEffect(() => { load() }, [])

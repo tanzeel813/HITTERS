@@ -8,7 +8,7 @@ const whatsapp = (text) => window.open(`https://wa.me/${PHONE}?text=${encodeURIC
 function Status({ children }) {
   const { loading, error, load } = useStore()
   if (loading) return <p className="note">Loading shirts...</p>
-  if (error) return <div className="note"><p>{error}</p><button onClick={load}>Dobara try karein</button></div>
+  if (error) return <div className="note"><p>{error}</p><button onClick={load}>Try again</button></div>
   return children
 }
 
@@ -27,8 +27,8 @@ export function Home() {
     <>
       <section className="hero">
         <div>
-          <h1>Shirts.<br />Bas shirts.</h1>
-          <p>Check, plaid aur half sleeve shirts for men.</p>
+          <h1>Shirts.<br />Only shirts.</h1>
+          <p>Check, plaid and short sleeve shirts for men.</p>
           <Link to="/shop" className="btn">Shop shirts</Link>
         </div>
         {products[0] && <img src={products[0].images[0]} alt={products[0].title} />}
@@ -55,8 +55,8 @@ export function Shop() {
         <input aria-label="Search" placeholder="Search shirts" value={search} onChange={(e) => setSearch(e.target.value)} />
         <select aria-label="Price" value={max} onChange={(e) => setMax(e.target.value)}>
           <option value="all">All prices</option>
-          <option value="6000">Rs. 6,000 tak</option>
-          <option value="9000">Rs. 9,000 tak</option>
+          <option value="6000">Up to Rs. 6,000</option>
+          <option value="9000">Up to Rs. 9,000</option>
         </select>
         <select aria-label="Sort" value={sort} onChange={(e) => setSort(e.target.value)}>
           <option value="default">Sort</option>
@@ -64,7 +64,7 @@ export function Shop() {
           <option value="high">Price: high to low</option>
         </select>
       </div>
-      <Status>{sorted.length ? <Grid items={sorted} /> : <p className="note">Koi shirt nahi mili. Filter badlein.</p>}</Status>
+      <Status>{sorted.length ? <Grid items={sorted} /> : <p className="note">No shirts found. Change your search or filters.</p>}</Status>
     </>
   )
 }
@@ -80,12 +80,12 @@ function Details({ id }) {
   const [photo, setPhoto] = useState(0)
   const [msg, setMsg] = useState('')
   const product = products.find((p) => p.id === id)
-  if (!product) return <p className="note">Shirt nahi mili. <Link to="/shop">Shop par jayein</Link></p>
+  if (!product) return <p className="note">Shirt not found. <Link to="/shop">Go to shop</Link></p>
   const { title, price, description, images, brand } = product
   const addToCart = () => {
-    if (!size) return setMsg('Pehle size select karein.')
+    if (!size) return setMsg('Select a size first.')
     add(product, size)
-    setMsg('Cart mein add ho gayi.')
+    setMsg('Added to cart.')
   }
   return (
     <div className="detail">
@@ -109,7 +109,7 @@ function Details({ id }) {
         </div>
         <button onClick={addToCart}>Add to cart</button>
         {msg && <p role="status">{msg}</p>}
-        <p><Link to="/returns">7 din ki return policy</Link></p>
+        <p><Link to="/returns">7-day return policy</Link></p>
       </div>
     </div>
   )
@@ -127,7 +127,7 @@ export function Cart() {
     whatsapp(`Hitters order\n${lines}\nTotal: ${rs(total)}\n${form.name}, ${form.phone}\n${form.address}`)
     setSent(true)
   }
-  if (!cart.length) return <p className="note">Cart khali hai. <Link to="/shop">Shirts dekhein</Link></p>
+  if (!cart.length) return <p className="note">Your cart is empty. <Link to="/shop">Browse shirts</Link></p>
   return (
     <>
       <h1>Your cart</h1>
@@ -149,7 +149,7 @@ export function Cart() {
         <textarea name="address" placeholder="Address" value={form.address} onChange={change} required />
         <button>Order on WhatsApp</button>
       </form>
-      {sent && <p>WhatsApp mein message send karein. <button className="alt" onClick={clear}>Send kar diya, cart khali karein</button></p>}
+      {sent && <p>Send the message in WhatsApp. <button className="alt" onClick={clear}>I sent it, clear my cart</button></p>}
     </>
   )
 }
@@ -176,13 +176,13 @@ export function Contact() {
 
 export const Returns = () => (
   <>
-    <h1>7 din ki return policy</h1>
+    <h1>7-day return policy</h1>
     <ul>
-      <li>Delivery ke 7 din ke andar return ya size exchange kar sakte hain.</li>
-      <li>Shirt unused aur unwashed ho, tags aur packing ke saath.</li>
-      <li>Order ki receipt ya WhatsApp message saath rakhein.</li>
-      <li>Return ke liye 03180548919 par rabta karein.</li>
-      <li>Check ke baad refund ya exchange kiya jayega.</li>
+      <li>You can return or exchange a size within 7 days of delivery.</li>
+      <li>The shirt must be unused and unwashed, with tags and packaging.</li>
+      <li>Keep your order receipt or WhatsApp message.</li>
+      <li>To start a return, contact us on 03180548919.</li>
+      <li>We will refund or exchange the shirt after checking it.</li>
     </ul>
   </>
 )
